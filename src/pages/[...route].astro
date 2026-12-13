@@ -2,13 +2,13 @@
 import Landing from '../components/Landing.astro';
 import LegalNotice from '../components/LegalNotice.astro';
 import Menu from '../components/Menu.astro';
-import { pageUrl, type Locale, type Page } from '../lib/site';
+import { pagePath, type Locale, type Page } from '../lib/site';
 
 export function getStaticPaths() {
   const locales: Locale[] = ['es', 'ca', 'en'];
   const pages: Page[] = ['home', 'menu', 'legal'];
   return locales.flatMap(locale => pages.map(page => ({
-    params: { route: pageUrl(locale, page).slice(1, -1) || undefined },
+    params: { route: pagePath(locale, page).slice(1, -1) || undefined },
     props: { locale, page },
   })));
 }

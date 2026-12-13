@@ -7,6 +7,7 @@ import Icon from './Icon.astro';
 import OrderInfo from './OrderInfo.astro';
 import { pageUrl, siteContent, type Locale, type MenuItem } from '../lib/site';
 import { days, type OpeningHours } from '../lib/hours';
+import { withBase } from '../lib/urls';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -36,7 +37,7 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
     <section class="raco-hero" aria-labelledby="raco-title">
       <picture>
         {hero && <source media="(max-width: 680px)" srcset={hero.src} />}
-        <img class="raco-hero-photo" src={general.heroImage} alt={copy.heroAlt} fetchpriority="high" width={originalHero?.width} height={originalHero?.height} />
+        <img class="raco-hero-photo" src={withBase(general.heroImage)} alt={copy.heroAlt} fetchpriority="high" width={originalHero?.width} height={originalHero?.height} />
       </picture>
       <div class="raco-wrap raco-hero-content">
         <h1 id="raco-title">{copy.heroTop}<br />{copy.heroLead} <em>{copy.heroAccent}</em></h1>
@@ -52,7 +53,7 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
           <p>{copy.promoText}</p>
         </div>
         <div class="raco-feature-photo">
-          <img src={general.promoImage} alt={copy.promoAlt} loading="lazy" />
+          <img src={withBase(general.promoImage)} alt={copy.promoAlt} loading="lazy" />
           <span class="raco-stamp">{copy.stampTop}<br />{copy.stampBottom}</span>
         </div>
       </div>
@@ -66,7 +67,7 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
       <div class="raco-burgers">
         {featured.map(burger => (
           <article>
-            <img src={burger.image} alt="" loading="lazy" />
+            <img src={withBase(burger.image)} alt="" loading="lazy" />
             <h3>{burger.name}</h3>
             <p>{burger.description}</p>
           </article>
@@ -128,9 +129,11 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
   </main>
 </SiteLayout>
 <script>
+  import { withBase } from '../lib/urls';
+
   // Preserve links shared while the export routed the menu through the URL hash.
   const legacy = /^#\/carta(?:\/([a-z0-9-]+))?$/.exec(location.hash);
-  if (legacy) location.replace('/carta/' + (legacy[1] ? '#' + legacy[1] : ''));
+  if (legacy) location.replace(withBase('/carta/') + (legacy[1] ? '#' + legacy[1] : ''));
 </script>
 <style is:global>
   @media (prefers-reduced-motion: no-preference) {

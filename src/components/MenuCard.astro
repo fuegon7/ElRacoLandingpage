@@ -1,10 +1,11 @@
 ---
 import type { MenuItem } from '../lib/site';
+import { withBase } from '../lib/urls';
 interface Props { item: MenuItem; price: string; allergensLabel: string }
 const { item, price, allergensLabel } = Astro.props;
 ---
 <article class="raco-menu-item">
-  <img src={item.image} alt="" width="400" height="260" loading="lazy" decoding="async" />
+  <img src={withBase(item.image)} alt="" width="400" height="260" loading="lazy" decoding="async" />
   <div class="raco-menu-item-body">
     <div class="raco-menu-item-head">
       <h3>{item.name}</h3>

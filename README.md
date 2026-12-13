@@ -49,3 +49,11 @@ La sección de ubicación muestra el enlace de reseñas cuando se guarda la fich
 ### Aviso legal
 
 El pie enlaza al aviso legal en cada idioma. Actualiza los campos de la colección **Aviso legal** en TinaCMS antes de publicar la versión definitiva. El domicilio debe identificar la dirección completa. Los campos registrales, de autorización previa y de códigos de conducta se rellenan cuando correspondan al titular o a su actividad.
+
+## GitHub Pages
+
+El workflow **Deploy Astro to GitHub Pages** comprueba los tipos, compila con la acción oficial de Astro y prepara `dist/`. Se ejecuta al subir cambios a `main` y también se puede lanzar manualmente. El despliegue se ejecuta en `main` cuando el repositorio tiene Pages activado con **GitHub Actions** como origen. GitHub exige un plan compatible para publicar desde un repositorio privado.
+
+La URL prevista es `https://fuegon7.github.io/ElRacoLandingpage/`. El workflow define `SITE_URL` y `SITE_BASE_PATH` para ese destino. El desarrollo local y las compilaciones de otros alojamientos usan la raíz por defecto. Si cambia el destino, ajusta las dos variables del workflow.
+
+Pages publica la versión estática con `npm run build`. El panel de TinaCMS y sus credenciales quedan fuera de ese despliegue.

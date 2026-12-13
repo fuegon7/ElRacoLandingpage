@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   trailingSlash: 'always',
   site: process.env.SITE_URL || undefined,
+  base: process.env.SITE_BASE_PATH || '/',
   devToolbar: { enabled: false },
   integrations: [{
     name: 'include-tina-admin-only-in-cms-build',

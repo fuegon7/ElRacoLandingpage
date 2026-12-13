@@ -6,6 +6,7 @@ import { legalCopy } from '../lib/legal';
 import Action from './Action.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import { languages, pageUrl, siteContent, type Locale, type Page } from '../lib/site';
+import { withBase } from '../lib/urls';
 import '../styles/site.css';
 import '../styles/menu.css';
 
@@ -16,7 +17,7 @@ const localLogos = import.meta.glob<{ default: ImageMetadata }>('/public/assets/
 const originalLogo = (await localLogos['/public' + general.logo]?.())?.default;
 const logo = originalLogo
   ? (await getImage({ src: originalLogo, width: 180, format: 'webp', quality: 90 })).src
-  : general.logo;
+  : withBase(general.logo);
 const home = pageUrl(locale, 'home');
 const carta = pageUrl(locale, 'menu');
 const copy = legalCopy[locale];
