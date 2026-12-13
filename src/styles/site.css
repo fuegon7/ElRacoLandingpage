@@ -380,19 +380,14 @@
 }
 .raco-map {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 7px;
-  min-height: 230px;
-  padding: 20px;
-  text-align: center;
-  border: 1px dashed #1117;
-  background: color-mix(in srgb, var(--kraft) 18%, var(--paper));
-}
-.raco-map svg {
-  width: 37px;
-  height: 37px;
+  align-items: start;
+  align-self: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #634a4140;
+  background: color-mix(in srgb, var(--kraft) 12%, var(--paper));
 }
 .raco-footer {
   background: var(--paper);

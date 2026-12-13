@@ -1,0 +1,196 @@
+---
+import type { Locale } from '../lib/site';
+
+interface Props {
+  latitude: number;
+  longitude: number;
+  label: string;
+  locale: Locale;
+}
+
+const { latitude, longitude, label, locale } = Astro.props;
+const messages = {
+  es: ['Cargando mapa…', 'Mapa no disponible. Usa el enlace a Google Maps.', 'Acercar', 'Alejar'],
+  ca: ['S’està carregant el mapa…', 'Mapa no disponible. Fes servir l’enllaç a Google Maps.', 'Apropa', 'Allunya'],
+  en: ['Loading map…', 'Map unavailable. Use the Google Maps link.', 'Zoom in', 'Zoom out'],
+};
+const [loading, unavailable, zoomIn, zoomOut] = messages[locale];
+---
+<div class="location-map" role="region" aria-label={label} data-latitude={latitude} data-longitude={longitude}
+  data-zoom-in={zoomIn} data-zoom-out={zoomOut} data-unavailable={unavailable}>
+  <p class="location-map-status" role="status" hidden>{loading}</p>
+  <div class="location-map-canvas"></div>
+  <noscript><p class="location-map-status">{unavailable}</p></noscript>
+</div>
+
+<script>
+  import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+
+  const element = document.querySelector<HTMLElement>('.location-map');
+  if (element) {
+    const status = element.querySelector<HTMLElement>('.location-map-status');
+    if (status) status.hidden = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void loadMap(element);
+    }, { rootMargin: '240px' });
+    observer.observe(element);
+  }
+
+  async function loadMap(element: HTMLElement) {
+    const container = element.querySelector<HTMLElement>('.location-map-canvas');
+    const status = element.querySelector<HTMLElement>('.location-map-status');
+    if (!container || !status) return;
+
+    const unavailable = () => {
+      status.textContent = element.dataset.unavailable ?? '';
+      container.hidden = true;
+    };
+
+    try {
+      const { Map, Marker, NavigationControl, setWorkerUrl } = await import('maplibre-gl');
+      setWorkerUrl(workerUrl);
+      const center: [number, number] = [Number(element.dataset.longitude), Number(element.dataset.latitude)];
+
+      const map = new Map({
+        container,
+        center,
+        zoom: 16,
+        minZoom: 12,
+        maxZoom: 19,
+        maxPitch: 0,
+        dragRotate: false,
+        scrollZoom: false,
+        cooperativeGestures: true,
+        attributionControl: { compact: false },
+        style: 'https://tiles.openfreemap.org/styles/positron',
+        locale: {
+          'NavigationControl.ZoomIn': element.dataset.zoomIn ?? '',
+          'NavigationControl.ZoomOut': element.dataset.zoomOut ?? '',
+        },
+        transformStyle: (_previous, style) => ({
+          ...style,
+          layers: style.layers.map(layer => {
+            if (layer.type === 'background') {
+              return { ...layer, paint: { ...layer.paint, 'background-color': '#f1e7db' } };
+            }
+            if (layer.type === 'fill') {
+              const colors: Record<string, string> = {
+                park: '#d9debd', water: '#a5bfc2', landcover_wood: '#d7dbc0',
+                landuse_residential: '#eaddd0', building: '#d7bda7',
+              };
+              const color = colors[layer.id];
+              if (color) return { ...layer, paint: { ...layer.paint, 'fill-color': color } };
+            }
+            if (layer.type === 'line') {
+              const colors: Record<string, string> = {
+                waterway: '#a5bfc2', highway_minor: '#fff9ee',
+                highway_major_inner: '#fff9ee', highway_major_casing: '#be9274',
+              };
+              const color = colors[layer.id];
+              if (color) return { ...layer, paint: { ...layer.paint, 'line-color': color } };
+            }
+            return layer;
+          }),
+        }),
+      });
+
+      map.touchZoomRotate.disableRotation();
+      map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+
+      const marker = document.createElement('span');
+      marker.className = 'location-map-marker';
+      marker.setAttribute('aria-hidden', 'true');
+      new Marker({ element: marker, anchor: 'bottom' }).setLngLat(center).addTo(map);
+
+      const timeout = window.setTimeout(() => {
+        map.remove();
+        unavailable();
+      }, 20000);
+
+      map.once('load', () => {
+        window.clearTimeout(timeout);
+        element.dataset.ready = 'true';
+        status.hidden = true;
+      });
+    } catch {
+      unavailable();
+    }
+  }
+</script>
+
+<style>
+  .location-map {
+    position: relative;
+    width: 100%;
+    height: clamp(270px, 42vw, 390px);
+    overflow: hidden;
+    border: 1px solid #634a4140;
+    background: #f1e7db;
+    color: #38291f;
+  }
+
+  .location-map-canvas {
+    width: 100%;
+    height: 100%;
+    text-align: left;
+    visibility: hidden;
+  }
+
+  .location-map[data-ready] .location-map-canvas {
+    visibility: visible;
+  }
+
+  .location-map-status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 18px;
+    font-size: 13px;
+  }
+
+  .location-map-status[hidden] {
+    display: none;
+  }
+
+  .location-map :global(.location-map-marker) {
+    width: 32px;
+    height: 36px;
+  }
+
+  .location-map :global(.location-map-marker)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #fff9ee;
+    border-radius: 50% 50% 50% 4px;
+    background: #9c3d17;
+    box-shadow: 1px 2px 6px #38291f52;
+    transform: rotate(-45deg);
+  }
+
+  .location-map :global(.location-map-marker)::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff9ee;
+  }
+
+  .location-map :global(.maplibregl-ctrl-group) {
+    background: #fff9ee;
+  }
+
+  .location-map :global(.maplibregl-ctrl-group button) {
+    width: 38px;
+    height: 38px;
+  }
+</style>

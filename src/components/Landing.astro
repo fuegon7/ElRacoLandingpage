@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import SiteLayout from './SiteLayout.astro';
+import LocationMap from './LocationMap.astro';
 import Action from './Action.astro';
 import Icon from './Icon.astro';
 import OrderInfo from './OrderInfo.astro';
@@ -114,9 +115,10 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
           </table>
         </div>
         <div class="raco-map">
-          <Icon name="pin" />
+          {hasCoordinates && (
+            <LocationMap latitude={general.latitude} longitude={general.longitude} label={copy.mapTitle} {locale} />
+          )}
           <strong>{copy.mapTitle}</strong>
-          <small>{copy.mapText}</small>
           <a class="raco-textlink" href={mapsUrl}>{t.openMap}<Icon name="diagonal" /></a>
           {reviewsUrl && <a class="raco-textlink" href={reviewsUrl}>{t.googleReviews}{ratingLabel && ` · ${ratingLabel}/5`}<Icon name="diagonal" /></a>}
         </div>

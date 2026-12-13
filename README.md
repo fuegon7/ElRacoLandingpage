@@ -57,3 +57,7 @@ El workflow **Deploy Astro to GitHub Pages** comprueba los tipos, compila con la
 La URL prevista es `https://fuegon7.github.io/ElRacoLandingpage/`. El workflow define `SITE_URL` y `SITE_BASE_PATH` para ese destino. El desarrollo local y las compilaciones de otros alojamientos usan la raíz por defecto. Si cambia el destino, ajusta las dos variables del workflow.
 
 Pages publica la versión estática con `npm run build`. El panel de TinaCMS y sus credenciales quedan fuera de ese despliegue.
+
+## Mapa de ubicación
+
+El mapa de **Dónde estamos** usa MapLibre y los mapas vectoriales de OpenFreeMap/OpenStreetMap. Las coordenadas se editan en **Datos compartidos del negocio** de TinaCMS. El mapa se carga automáticamente al acercarse a la sección y el enlace a Google Maps permite abrir la ruta por separado.

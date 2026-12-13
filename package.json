@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "astro": "^7.4.14",
+    "maplibre-gl": "^6.22.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tinacms": "^3.15.2"

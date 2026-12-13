@@ -66,7 +66,6 @@ export default defineConfig({
           { type: 'string', name: 'values', label: 'Valores', list: true, required: true },
           text('locationTitle', 'Ubicación · Título'),
           text('mapTitle', 'Mapa · Título'),
-          text('mapText', 'Mapa · Descripción'),
           text('closing', 'Pedidos · Título'),
         ],
       },
