@@ -1,0 +1,89 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import legal from '../../content/legal/general.json';
+import { legalCopy } from '../lib/legal';
+import Action from './Action.astro';
+import LanguagePicker from './LanguagePicker.astro';
+import { languages, pageUrl, siteContent, type Locale, type Page } from '../lib/site';
+import '../styles/site.css';
+import '../styles/menu.css';
+
+interface Props { locale: Locale; page: Page }
+const { locale, page } = Astro.props;
+const { t, landing, menu, general, phone, showOffers } = siteContent(locale);
+const localLogos = import.meta.glob<{ default: ImageMetadata }>('/public/assets/logo.png');
+const originalLogo = (await localLogos['/public' + general.logo]?.())?.default;
+const logo = originalLogo
+  ? (await getImage({ src: originalLogo, width: 180, format: 'webp', quality: 90 })).src
+  : general.logo;
+const home = pageUrl(locale, 'home');
+const carta = pageUrl(locale, 'menu');
+const copy = legalCopy[locale];
+const titles = {
+  home: 'El RACÓ | ' + [landing.heroTop, landing.heroLead, landing.heroAccent].join(' '),
+  menu: t.menu + ' | El RACÓ',
+  legal: copy.title + ' | ' + legal.commercialName,
+};
+const title = titles[page];
+const description = page === 'legal' ? copy.intro : page === 'menu' ? menu.menuIntro : landing.heroText;
+const brandLabel = `El RACÓ, ${t.home}`;
+const locales = Object.keys(languages) as Locale[];
+const instagram = general.instagram?.startsWith('https://') ? general.instagram : '';
+const skipTarget = page === 'home' ? '#inicio' : '#contenido';
+const orderTarget = (page === 'legal' ? home : '') + '#pedir';
+const promoTarget = showOffers ? '#promos' : '#especial';
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {Astro.site && (
+      <>
+        <link rel="canonical" href={new URL(pageUrl(locale, page), Astro.site)} />
+        {locales.map(lang => <link rel="alternate" hreflang={lang} href={new URL(pageUrl(lang, page), Astro.site!)} />)}
+        <link rel="alternate" hreflang="x-default" href={new URL(pageUrl('es', page), Astro.site)} />
+      </>
+    )}
+  </head>
+  <body>
+    <div class="raco">
+      <a class="raco-skip" href={skipTarget}>{t.skip}</a>
+      <header class="raco-header">
+        <div class="raco-wrap raco-nav">
+          <div class="raco-header-brand">
+            {page === 'home' ? (
+              <span class="raco-brand"><img src={logo} alt="El RACÓ" width="450" height="420" /></span>
+            ) : (
+              <a class="raco-brand" href={home} aria-label={brandLabel}><img src={logo} alt="" width="450" height="420" /></a>
+            )}
+            <LanguagePicker {locale} {page} label={t.language} />
+          </div>
+          <nav aria-label={t.mainNav}>
+            {page === 'menu' ? <span aria-current="page">{t.menu}</span> : <a href={carta}>{t.menu}</a>}
+            <a href={page === 'home' ? promoTarget : home + promoTarget}>{showOffers ? t.promos : t.monthlyBurger}</a>
+            <a href={page === 'home' ? '#ubicacion' : home + '#ubicacion'}>{t.location}</a>
+          </nav>
+          <div class="raco-order"><Action href={orderTarget} icon="phone">{phone ? t.phoneOrder : t.orderTitle}</Action></div>
+        </div>
+      </header>
+      <slot />
+      <footer class="raco-footer">
+        <div class="raco-wrap raco-footer-grid">
+          <a class="raco-brand" href={home} aria-label={brandLabel}><img src={logo} alt="" width="450" height="420" loading="lazy" /></a>
+          <nav aria-label={t.siteInfo}>
+            <a class="raco-footer-link" href={pageUrl(locale, 'legal')} aria-current={page === 'legal' ? 'page' : undefined}>{copy.title}</a>
+            {instagram && <a class="raco-footer-link" href={instagram}>Instagram</a>}
+          </nav>
+        </div>
+        <div class="raco-wrap raco-footer-meta">
+          <small>© {legal.updated.slice(0, 4)} {legal.commercialName}. {copy.rights}</small>
+          <small>{copy.credit} Gerard Moreno Campos</small>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

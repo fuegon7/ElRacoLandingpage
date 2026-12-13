@@ -1,0 +1,43 @@
+---
+import { languages, pageUrl, siteContent, type Locale, type Page } from '../lib/site';
+interface Props { locale: Locale; page: Page; label: string }
+const { locale, page, label } = Astro.props;
+const options = Object.keys(languages) as Locale[];
+---
+<details class="raco-language">
+  <summary aria-label={`${label} ${locale.toUpperCase()} · ${languages[locale]}`}>{label} <span>{locale.toUpperCase()}</span></summary>
+  <ul aria-label={label}>
+    {options.map(lang => (
+      <li>
+        {lang === locale ? (
+          <span lang={lang} aria-current="page">{languages[lang]}</span>
+        ) : (
+          <a href={pageUrl(lang, page)} lang={lang} hreflang={lang}
+            data-categories={page === 'menu' ? JSON.stringify(siteContent(lang).menu.categories.map(({ id }) => id)) : undefined}>{languages[lang]}</a>
+        )}
+      </li>
+    ))}
+  </ul>
+</details>
+<script>
+  const picker = document.querySelector<HTMLDetailsElement>('.raco-language');
+
+  function updateLanguageLinks() {
+    picker?.querySelectorAll<HTMLAnchorElement>('a[data-categories]').forEach(link => {
+      const categories: string[] = JSON.parse(link.dataset.categories ?? '[]');
+      link.hash = categories.some(id => '#' + encodeURIComponent(id) === location.hash) ? location.hash : '';
+    });
+  }
+
+  window.addEventListener('hashchange', updateLanguageLinks);
+  updateLanguageLinks();
+  document.addEventListener('click', event => {
+    if (picker?.open && event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+  });
+  picker?.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && picker.open) {
+      picker.open = false;
+      picker.querySelector('summary')?.focus();
+    }
+  });
+</script>

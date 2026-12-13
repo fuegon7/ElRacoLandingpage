@@ -1,0 +1,21 @@
+# Dependencies and generated output
+node_modules/
+dist/
+.astro/
+public/admin/
+tina/__generated__/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+/.aws/
+*.pem
+*.key
+
+# Local tools and previews
+/.agents/
+/.codex/
+*.log
+.DS_Store
+/raco-hero-check.jpg

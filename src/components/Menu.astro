@@ -1,0 +1,60 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import OrderInfo from './OrderInfo.astro';
+import Action from './Action.astro';
+import Icon from './Icon.astro';
+import MenuCard from './MenuCard.astro';
+import { pageUrl, siteContent, type Locale } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { t, menu, general, phone } = siteContent(locale);
+const isDemo = general.menuIsDemo !== false;
+const allergensLabel = isDemo ? t.demoAllergens : t.allergens;
+const price = new Intl.NumberFormat(locale === 'en' ? 'en-GB' : `${locale}-ES`, {
+  style: 'currency',
+  currency: 'EUR',
+});
+---
+<SiteLayout {locale} page="menu">
+  <main class="raco-menu-page" id="contenido" tabindex="-1" aria-labelledby="raco-full-menu-title">
+    <div class="raco-wrap">
+      <div class="raco-menu-intro">
+        <div class="raco-menu-heading">
+          <a class="raco-back-home" href={pageUrl(locale, 'home')}><Icon name="back" />{t.backHome}</a>
+          <h1 id="raco-full-menu-title">{menu.menuLead} <em>{menu.menuAccent}</em></h1>
+          <p>{menu.menuIntro}</p>
+        </div>
+        <OrderInfo {locale} compact />
+      </div>
+      <nav class="raco-menu-categories" aria-label={t.categories}>
+        {menu.categories.map(category => <a href={'#' + category.id}>{category.title}</a>)}
+      </nav>
+      {isDemo && <p class="raco-menu-demo"><strong>{menu.demoMenu}</strong> {menu.demoMenuInfo}</p>}
+      {menu.categories.map(category => (
+        <section id={category.id} tabindex="-1" class="raco-menu-category" aria-labelledby={'title-' + category.id}>
+          <div class="raco-category-heading"><h2 id={'title-' + category.id}>{category.title}</h2></div>
+          <div class="raco-menu-cards">
+            {category.items.map(item => <MenuCard {item} price={price.format(item.price)} {allergensLabel} />)}
+          </div>
+        </section>
+      ))}
+      <div class="raco-menu-end">
+        <a class="raco-back-home" href="#contenido"><Icon name="up" />{t.backTop}</a>
+        <Action href="#pedir" icon="phone">{phone ? t.phoneOrder : t.orderTitle}</Action>
+      </div>
+    </div>
+  </main>
+</SiteLayout>
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('.raco-menu-categories a');
+  function markCategory() {
+    links.forEach(link => {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  window.addEventListener('hashchange', markCategory);
+  markCategory();
+</script>

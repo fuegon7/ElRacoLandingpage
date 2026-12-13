@@ -1,0 +1,24 @@
+---
+type Name = 'arrow' | 'diagonal' | 'back' | 'up' | 'phone' | 'pickup' | 'delivery' | 'pin';
+interface Props { name: Name }
+const { name } = Astro.props;
+const paths: Record<Name, string> = {
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  diagonal: 'M6 18 18 6M7 6h11v11',
+  back: 'M20 12H5m6-6-6 6 6 6',
+  up: 'M12 20V5m-6 6 6-6 6 6',
+  phone: 'M21 16.4v2.8a1.8 1.8 0 0 1-2 1.8 17.7 17.7 0 0 1-7.7-2.7 17.2 17.2 0 0 1-5.3-5.3A17.7 17.7 0 0 1 3.2 5.2a1.8 1.8 0 0 1 1.8-2h2.8a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.7.7 2.5a1.8 1.8 0 0 1-.4 1.9L8.7 10.3a14.5 14.5 0 0 0 5.3 5.3l1.2-1.2a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.6 2.5.7a1.8 1.8 0 0 1 1.4 1.7Z',
+  pickup: 'M5 8h14l1 13H4L5 8Zm4 2V6a3 3 0 1 1 6 0v4',
+  delivery: 'M3 5h12v11H3V5Zm12 5h4l3 3v3h-7',
+  pin: 'M25 13c0 7-9 14-9 14S7 20 7 13a9 9 0 1 1 18 0Z',
+};
+---
+<svg viewBox={name === 'pin' ? '0 0 32 32' : '0 0 24 24'} fill="none" stroke="currentColor"
+  stroke-width={['arrow', 'diagonal', 'back', 'up'].includes(name) ? 1.8 : 1.7}
+  stroke-linecap={['phone', 'delivery', 'pickup'].includes(name) ? 'round' : undefined}
+  stroke-linejoin={['phone', 'delivery', 'pickup'].includes(name) ? 'round' : undefined}
+  aria-hidden="true">
+  <path d={paths[name]} />
+  {name === 'delivery' && <><circle cx="7" cy="17" r="2" /><circle cx="18" cy="17" r="2" /></>}
+  {name === 'pin' && <circle cx="16" cy="13" r="3" />}
+</svg>

@@ -1,0 +1,292 @@
+{
+  "menuLead": "The",
+  "menuAccent": "menu.",
+  "menuIntro": "Three smash burgers to get you started. Browse the full menu for more burgers, frankfurters and tapas to share.",
+  "demoMenu": "Sample menu.",
+  "demoMenuInfo": "Illustrative prices, ingredients and allergens. Check allergens with the restaurant before placing an order.",
+  "categories": [
+    {
+      "id": "smash",
+      "title": "Smash",
+      "items": [
+        {
+          "id": "smash-cheeseburger",
+          "name": "Smash Cheeseburger",
+          "description": "Double smash patties, double cheddar, pickle, onion, ketchup, mustard and Racó sauce.",
+          "price": 10.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg",
+            "Mustard"
+          ],
+          "image": "/assets/smash-cheeseburger.webp"
+        },
+        {
+          "id": "smash-bacon",
+          "name": "Smash Bacon",
+          "description": "Beef smash patty, cheddar, smoked bacon, crispy onion and BBQ sauce.",
+          "price": 11.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/smash-bacon.webp"
+        },
+        {
+          "id": "smash-emmy",
+          "name": "Smash Emmy",
+          "description": "Beef smash patty with cheddar, caramelised onion and Emmy sauce.",
+          "price": 12.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg",
+            "Mustard"
+          ],
+          "image": "/assets/smash-emmy.webp"
+        },
+        {
+          "id": "smash-iberica",
+          "name": "Iberian Smash",
+          "description": "Beef smash patty with Iberian ham, Manchego and paprika mayonnaise.",
+          "price": 12.5,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/smash-iberica.webp"
+        },
+        {
+          "id": "smash-pulled-pork",
+          "name": "Pulled Pork Smash",
+          "description": "Beef smash patty with pulled pork, cheddar and sweet-and-sour sauce.",
+          "price": 12.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/smash-pulled-pork.webp"
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "title": "Burgers",
+      "items": [
+        {
+          "id": "burger-raco",
+          "name": "Burger Racó",
+          "description": "Griddled beef, melted cheese, bacon and egg.",
+          "price": 12.5,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/burger-raco.webp"
+        },
+        {
+          "id": "burger-trufada",
+          "name": "Truffle Burger",
+          "description": "Beef with goat cheese, bacon and truffle mayonnaise.",
+          "price": 13.5,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/burger-trufada.webp"
+        },
+        {
+          "id": "burger-kentucky",
+          "name": "Kentucky Burger",
+          "description": "Crispy chicken, cheese and coleslaw.",
+          "price": 11.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/burger-kentucky.webp"
+        },
+        {
+          "id": "burger-chicken-deluxe",
+          "name": "Chicken Deluxe Burger",
+          "description": "Griddled chicken with goat cheese, bacon and a creamy sauce.",
+          "price": 12.5,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/burger-chicken-deluxe.webp"
+        },
+        {
+          "id": "spooky-island",
+          "name": "Spooky Island Burger",
+          "description": "Burger with cheese, bacon and a two-tone bun.",
+          "price": 13.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/spooky-island.webp"
+        }
+      ]
+    },
+    {
+      "id": "frankfurts",
+      "title": "Frankfurters",
+      "items": [
+        {
+          "id": "frankfurt",
+          "name": "Frankfurter",
+          "description": "Griddled sausage in a toasted bun.",
+          "price": 4.9,
+          "allergens": [
+            "Gluten"
+          ],
+          "image": "/assets/frankfurt.webp"
+        },
+        {
+          "id": "frankfurt-clasic",
+          "name": "Classic Frankfurter",
+          "description": "With crispy onion, ketchup and mustard.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Mustard"
+          ],
+          "image": "/assets/frankfurt-clasic.webp"
+        },
+        {
+          "id": "frankfurt-raco",
+          "name": "Racó Frankfurter",
+          "description": "Griddled sausage with bacon and melted cheese.",
+          "price": 6.9,
+          "allergens": [
+            "Gluten",
+            "Milk"
+          ],
+          "image": "/assets/frankfurt-raco.webp"
+        },
+        {
+          "id": "frankfurt-pulled-pork",
+          "name": "Pulled Pork Frankfurter",
+          "description": "Sausage with pulled pork and house sauce.",
+          "price": 7.5,
+          "allergens": [
+            "Gluten",
+            "Egg",
+            "Mustard"
+          ],
+          "image": "/assets/frankfurt-pulled-pork.webp"
+        }
+      ]
+    },
+    {
+      "id": "para-picar",
+      "title": "Sides",
+      "items": [
+        {
+          "id": "tequenos",
+          "name": "Tequeños",
+          "description": "Golden cheese sticks with dipping sauce.",
+          "price": 6.5,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/tequenos.webp"
+        },
+        {
+          "id": "croquetas-galta",
+          "name": "Braised Cheek Croquettes",
+          "description": "Crispy croquettes filled with braised cheek.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/croquetas-galta.webp"
+        },
+        {
+          "id": "croquetas-gorgonzola",
+          "name": "Gorgonzola Croquettes",
+          "description": "Golden croquettes with a creamy Gorgonzola filling.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/croquetas-gorgonzola.webp"
+        },
+        {
+          "id": "croquetas-carbonara",
+          "name": "Carbonara Croquettes",
+          "description": "Creamy croquettes with bacon and cheese.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg"
+          ],
+          "image": "/assets/croquetas-carbonara.webp"
+        },
+        {
+          "id": "croquetas-kimchi",
+          "name": "Chicken and Kimchi Croquettes",
+          "description": "Chicken croquettes with a spicy touch of kimchi.",
+          "price": 6.2,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg",
+            "Soya"
+          ],
+          "image": "/assets/croquetas-kimchi.webp"
+        }
+      ]
+    },
+    {
+      "id": "postres",
+      "title": "Desserts",
+      "items": [
+        {
+          "id": "cheesecake-pistacho",
+          "name": "Pistachio Cheesecake",
+          "description": "Cheesecake with pistachio cream and pieces.",
+          "price": 5.5,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg",
+            "Tree nuts"
+          ],
+          "image": "/assets/cheesecake-pistacho.webp"
+        },
+        {
+          "id": "cheesecake-lotus",
+          "name": "Lotus Cheesecake",
+          "description": "Cheesecake with cream and caramelised biscuit crumbs.",
+          "price": 5.5,
+          "allergens": [
+            "Gluten",
+            "Milk",
+            "Egg",
+            "Soya"
+          ],
+          "image": "/assets/cheesecake-lotus.webp"
+        }
+      ]
+    }
+  ]
+}

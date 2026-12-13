@@ -1,0 +1,30 @@
+{
+  "heroTop": "LOCAL",
+  "heroLead": "SMASH",
+  "heroAccent": "BURGERS.",
+  "heroAlt": "A gloved hand holds a freshly cooked smash burger with melted cheddar",
+  "heroText": "Crispy-edged smash burgers, homemade sauces and chips made from real potatoes. Right here in Móra la Nova.",
+  "promoTop": "Burger of",
+  "promoBottom": "the month",
+  "promoName": "",
+  "promoText": "A different burger lands on the menu each month. If you already have a favourite, here’s another reason to come back.",
+  "promoAlt": "Racó burger with egg, melted cheese and bacon, served with fries",
+  "stampTop": "MONTHLY",
+  "stampBottom": "SPECIAL",
+  "offersTitle": "Offers",
+  "offerName": "",
+  "offerText": "",
+  "featuredTitle": "Start with a smash",
+  "aboutTop": "We are",
+  "aboutText": "Your patty hits the griddle when you order. We smash it there and then for those crisp edges, and make our own sauces to go with it. If you fancy a few bites, we have tapas and frankfurters too.",
+  "locationTitle": "Find us",
+  "mapTitle": "Find us in Móra la Nova",
+  "mapText": "Open the map for directions.",
+  "closing": "What are you having?",
+  "values": [
+    "Quality meat",
+    "Smashed to order",
+    "Homemade sauces",
+    "Real potatoes"
+  ]
+}

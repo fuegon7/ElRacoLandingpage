@@ -1,0 +1,43 @@
+---
+import { siteContent, type Locale } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props { locale: Locale; compact?: boolean }
+const { locale, compact = false } = Astro.props;
+const { t, general, phone } = siteContent(locale);
+---
+<section id="pedir" tabindex="-1" class={compact ? 'raco-order-card' : 'raco-how'} aria-labelledby="order-title">
+  <div class:list={['raco-order-content', { 'raco-wrap': !compact }]}>
+    <div class="raco-order-lead">
+      <h2 id="order-title">{compact && phone ? t.compactOrderTitle : t.orderTitle}</h2>
+      <p>{t.orderIntro}</p>
+    </div>
+    <dl class="raco-order-options">
+      <div>
+        <dt><Icon name="pickup" />{t.pickup}</dt>
+        <dd>{t.pickupInfo}</dd>
+      </div>
+      <div>
+        <dt><Icon name="delivery" />{t.delivery}</dt>
+        <dd>{t.deliveryInfo}</dd>
+      </div>
+    </dl>
+    <div class="raco-order-call">
+      {phone ? (
+        <a class="raco-action" href={phone.href}>{t.call} {phone.label}<Icon name="phone" /></a>
+      ) : (
+        <>
+          <span class="raco-demo-phone">{t.demoPhone} · {general.placeholder}</span>
+          <button type="button" class="raco-action" data-demo-call={t.feedback}>{t.simulate}<Icon name="phone" /></button>
+          <p class="raco-demo-feedback" role="status"></p>
+        </>
+      )}
+    </div>
+  </div>
+</section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-demo-call]');
+  const feedback = document.querySelector('.raco-demo-feedback');
+  button?.addEventListener('click', () => {
+    if (feedback) feedback.textContent = button.dataset.demoCall ?? '';
+  });
+</script>

@@ -1,0 +1,47 @@
+{
+  "logo": "/assets/logo.png",
+  "heroImage": "/assets/hero.webp",
+  "promoImage": "/assets/burger-raco.webp",
+  "phoneLabel": "977 27 77 75",
+  "phoneNumber": "977277775",
+  "placeholder": "977 XX XX XX",
+  "featuredIds": [
+    "smash-cheeseburger",
+    "smash-bacon",
+    "smash-emmy"
+  ],
+  "instagram": "",
+  "mapsUrl": "",
+  "menuIsDemo": true,
+  "address": "43770 Móra la Nova, Tarragona",
+  "latitude": 41.09834976244598,
+  "longitude": 0.6492176339576134,
+  "showOffers": false,
+  "googleReviewsUrl": "",
+  "openingHours": {
+    "monday": {
+      "first": "07:30–15:00",
+      "second": "18:00–23:00"
+    },
+    "tuesday": {},
+    "wednesday": {
+      "first": "18:00–23:00"
+    },
+    "thursday": {
+      "first": "09:00–15:00",
+      "second": "18:00–23:00"
+    },
+    "friday": {
+      "first": "09:00–15:00",
+      "second": "18:00–23:00"
+    },
+    "saturday": {
+      "first": "09:00–15:00",
+      "second": "18:00–23:00"
+    },
+    "sunday": {
+      "first": "09:00–15:00",
+      "second": "18:00–23:00"
+    }
+  }
+}

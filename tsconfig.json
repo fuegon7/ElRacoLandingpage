@@ -1,0 +1,5 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src/**/*", "tina/**/*.ts"],
+  "exclude": ["dist", "tina/__generated__"]
+}

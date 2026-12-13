@@ -1,0 +1,30 @@
+{
+  "heroTop": "SMASH",
+  "heroLead": "DE",
+  "heroAccent": "BARRI.",
+  "heroAlt": "Una mà amb guant sosté una smash acabada de fer amb cheddar fos",
+  "heroText": "Smash amb les vores cruixents, salses de la casa i patates de veritat. A Móra la Nova.",
+  "promoTop": "Hamburguesa",
+  "promoBottom": "del mes",
+  "promoName": "",
+  "promoText": "Cada mes hi ha una burger diferent. Si ja tens una preferida de la carta, aquí tens una altra excusa per tornar.",
+  "promoAlt": "Burger Racó amb ou, formatge fos i bacó, acompanyada de patates",
+  "stampTop": "ESPECIAL",
+  "stampBottom": "DEL MES",
+  "offersTitle": "Promocions",
+  "offerName": "",
+  "offerText": "",
+  "featuredTitle": "Comença per una smash",
+  "aboutTop": "Som",
+  "aboutText": "Aquí la carn va a la planxa quan demanes. L’aixafem al moment perquè quedi ben daurada i fem les nostres salses per acompanyar-la. Si et ve de gust picar, també tenim tapes i frankfurts.",
+  "locationTitle": "On som",
+  "mapTitle": "Som a Móra la Nova",
+  "mapText": "Obre el mapa per arribar al local.",
+  "closing": "Què et ve de gust demanar?",
+  "values": [
+    "Carn de qualitat",
+    "Smash al moment",
+    "Salses casolanes",
+    "Patates naturals"
+  ]
+}

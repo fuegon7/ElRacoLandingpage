@@ -1,0 +1,26 @@
+{
+  "name": "el-raco",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "dev:cms": "tinacms dev -c \"astro dev --ignore-lock\"",
+    "build:cms": "node scripts/build-cms.mjs",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tinacms": "^3.15.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tinacms/cli": "^4.0.5",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

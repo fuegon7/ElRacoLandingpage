@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { href: string; icon?: 'diagonal' | 'phone' }
+const { href, icon = 'diagonal' } = Astro.props;
+---
+<a class:list={['raco-action', { 'raco-phone-link': icon === 'phone' }]} href={href}>
+  <slot /><Icon name={icon} />
+</a>

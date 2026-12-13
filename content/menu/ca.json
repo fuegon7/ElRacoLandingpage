@@ -1,0 +1,292 @@
+{
+  "menuLead": "La",
+  "menuAccent": "carta.",
+  "menuIntro": "Tres smash per obrir la gana. A la carta també hi ha burgers, frankfurts i tapes per compartir.",
+  "demoMenu": "Carta de demostració.",
+  "demoMenuInfo": "Preus, ingredients i al·lèrgens de mostra. Per fer una comanda real, confirma els al·lèrgens amb el local.",
+  "categories": [
+    {
+      "id": "smash",
+      "title": "Smash",
+      "items": [
+        {
+          "id": "smash-cheeseburger",
+          "name": "Smash Cheeseburger",
+          "description": "Doble smash, doble cheddar, cogombret, ceba, quètxup, mostassa i salsa Racó.",
+          "price": 10.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou",
+            "Mostassa"
+          ],
+          "image": "/assets/smash-cheeseburger.webp"
+        },
+        {
+          "id": "smash-bacon",
+          "name": "Smash Bacon",
+          "description": "Smash de vedella, cheddar, bacó fumat, ceba cruixent i salsa BBQ.",
+          "price": 11.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/smash-bacon.webp"
+        },
+        {
+          "id": "smash-emmy",
+          "name": "Smash Emmy",
+          "description": "Smash de vedella amb cheddar, ceba caramel·litzada i salsa Emmy.",
+          "price": 12.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou",
+            "Mostassa"
+          ],
+          "image": "/assets/smash-emmy.webp"
+        },
+        {
+          "id": "smash-iberica",
+          "name": "Smash Ibèrica",
+          "description": "Smash de vedella amb pernil ibèric, manxec i maionesa de pebre vermell.",
+          "price": 12.5,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/smash-iberica.webp"
+        },
+        {
+          "id": "smash-pulled-pork",
+          "name": "Smash Pulled Pork",
+          "description": "Smash de vedella amb porc esfilagarsat, cheddar i salsa agredolça.",
+          "price": 12.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/smash-pulled-pork.webp"
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "title": "Burgers",
+      "items": [
+        {
+          "id": "burger-raco",
+          "name": "Burger Racó",
+          "description": "Vedella a la planxa, formatge fos, bacó i ou.",
+          "price": 12.5,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/burger-raco.webp"
+        },
+        {
+          "id": "burger-trufada",
+          "name": "Burger Trufada",
+          "description": "Vedella amb formatge de cabra, bacó i maionesa de tòfona.",
+          "price": 13.5,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/burger-trufada.webp"
+        },
+        {
+          "id": "burger-kentucky",
+          "name": "Burger Kentucky",
+          "description": "Pollastre cruixent, formatge i amanida de col.",
+          "price": 11.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/burger-kentucky.webp"
+        },
+        {
+          "id": "burger-chicken-deluxe",
+          "name": "Burger Chicken Deluxe",
+          "description": "Pollastre a la planxa amb formatge de cabra, bacó i salsa cremosa.",
+          "price": 12.5,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/burger-chicken-deluxe.webp"
+        },
+        {
+          "id": "spooky-island",
+          "name": "Burger Spooky Island",
+          "description": "Hamburguesa amb formatge, bacó i pa bicolor.",
+          "price": 13.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/spooky-island.webp"
+        }
+      ]
+    },
+    {
+      "id": "frankfurts",
+      "title": "Frankfurts",
+      "items": [
+        {
+          "id": "frankfurt",
+          "name": "Frankfurt",
+          "description": "Salsitxa a la planxa en pa torrat.",
+          "price": 4.9,
+          "allergens": [
+            "Gluten"
+          ],
+          "image": "/assets/frankfurt.webp"
+        },
+        {
+          "id": "frankfurt-clasic",
+          "name": "Frankfurt Clàssic",
+          "description": "Amb ceba cruixent, quètxup i mostassa.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Mostassa"
+          ],
+          "image": "/assets/frankfurt-clasic.webp"
+        },
+        {
+          "id": "frankfurt-raco",
+          "name": "Frankfurt Racó",
+          "description": "Salsitxa a la planxa amb bacó i formatge fos.",
+          "price": 6.9,
+          "allergens": [
+            "Gluten",
+            "Llet"
+          ],
+          "image": "/assets/frankfurt-raco.webp"
+        },
+        {
+          "id": "frankfurt-pulled-pork",
+          "name": "Frankfurt Pulled Pork",
+          "description": "Salsitxa amb porc esfilagarsat i salsa de la casa.",
+          "price": 7.5,
+          "allergens": [
+            "Gluten",
+            "Ou",
+            "Mostassa"
+          ],
+          "image": "/assets/frankfurt-pulled-pork.webp"
+        }
+      ]
+    },
+    {
+      "id": "para-picar",
+      "title": "Per picar",
+      "items": [
+        {
+          "id": "tequenos",
+          "name": "Tequeños",
+          "description": "Bastonets de formatge daurats amb salsa per sucar.",
+          "price": 6.5,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/tequenos.webp"
+        },
+        {
+          "id": "croquetas-galta",
+          "name": "Croquetes de galta",
+          "description": "Croquetes cruixents farcides de galta guisada.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/croquetas-galta.webp"
+        },
+        {
+          "id": "croquetas-gorgonzola",
+          "name": "Croquetes de gorgonzola",
+          "description": "Croquetes daurades amb un farcit cremós de gorgonzola.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/croquetas-gorgonzola.webp"
+        },
+        {
+          "id": "croquetas-carbonara",
+          "name": "Croquetes de carbonara",
+          "description": "Croquetes cremoses amb bacó i formatge.",
+          "price": 5.9,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou"
+          ],
+          "image": "/assets/croquetas-carbonara.webp"
+        },
+        {
+          "id": "croquetas-kimchi",
+          "name": "Croquetes de pollastre i kimchi",
+          "description": "Croquetes de pollastre amb un toc picant de kimchi.",
+          "price": 6.2,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou",
+            "Soja"
+          ],
+          "image": "/assets/croquetas-kimchi.webp"
+        }
+      ]
+    },
+    {
+      "id": "postres",
+      "title": "Postres",
+      "items": [
+        {
+          "id": "cheesecake-pistacho",
+          "name": "Pastís de formatge i festuc",
+          "description": "Pastís de formatge amb crema i trossets de festuc.",
+          "price": 5.5,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou",
+            "Fruita de closca"
+          ],
+          "image": "/assets/cheesecake-pistacho.webp"
+        },
+        {
+          "id": "cheesecake-lotus",
+          "name": "Pastís de formatge Lotus",
+          "description": "Pastís de formatge amb crema i engrunes de galeta caramel·litzada.",
+          "price": 5.5,
+          "allergens": [
+            "Gluten",
+            "Llet",
+            "Ou",
+            "Soja"
+          ],
+          "image": "/assets/cheesecake-lotus.webp"
+        }
+      ]
+    }
+  ]
+}

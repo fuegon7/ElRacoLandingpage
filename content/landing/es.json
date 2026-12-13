@@ -1,0 +1,30 @@
+{
+  "heroTop": "SMASH",
+  "heroLead": "DE",
+  "heroAccent": "BARRIO.",
+  "heroAlt": "Una mano con guante sostiene una smash recién hecha con cheddar fundido",
+  "heroText": "Smash de bordes crujientes, salsas de la casa y patatas de verdad. En Móra la Nova.",
+  "promoTop": "Hamburguesa",
+  "promoBottom": "del mes",
+  "promoName": "",
+  "promoText": "Hay una burger distinta cada mes. Si ya tienes una favorita de la carta, aquí tienes otra excusa para volver.",
+  "promoAlt": "Burger Racó con huevo, queso fundido y bacon, junto a unas patatas",
+  "stampTop": "ESPECIAL",
+  "stampBottom": "DEL MES",
+  "offersTitle": "Promociones",
+  "offerName": "",
+  "offerText": "",
+  "featuredTitle": "Empieza por una smash",
+  "aboutTop": "Somos",
+  "aboutText": "Aquí la carne va a la plancha cuando pides. La aplastamos en ese momento para que se dore bien y hacemos nuestras propias salsas para acompañarla. Si vienes con ganas de picar, también hay tapeo y frankfurts.",
+  "locationTitle": "Dónde estamos",
+  "mapTitle": "Estamos en Móra la Nova",
+  "mapText": "Abre el mapa para llegar al local.",
+  "closing": "¿Qué te apetece hoy?",
+  "values": [
+    "Carne de calidad",
+    "Smash al momento",
+    "Salsas caseras",
+    "Patatas naturales"
+  ]
+}

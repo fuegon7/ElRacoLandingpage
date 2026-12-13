@@ -1,0 +1,49 @@
+---
+import legal from '../../content/legal/general.json';
+import SiteLayout from './SiteLayout.astro';
+import { legalCopy } from '../lib/legal';
+import { siteContent, type Locale } from '../lib/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { t, general, phone } = siteContent(locale);
+const copy = legalCopy[locale];
+const updated = legal.updated.slice(0, 10);
+const date = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated));
+const pending = (value?: string) => value?.trim() || copy.pending;
+const taxes = legal.priceTaxes === 'included' ? copy.included
+  : legal.priceTaxes === 'excluded' ? copy.excluded : copy.taxesPending;
+const codeUrl = legal.conductCodeUrl?.startsWith('https://') ? legal.conductCodeUrl : '';
+---
+<SiteLayout {locale} page="legal">
+  <main class="raco-legal" id="contenido" tabindex="-1">
+    <article class="raco-wrap raco-legal-content">
+      <h1>{copy.title}</h1>
+      <p class="raco-legal-date">{copy.updated} · <time datetime={updated}>{date}</time></p>
+      <p>{copy.intro}</p>
+      <section aria-labelledby="identification">
+        <h2 id="identification">{copy.identification}</h2>
+        <dl>
+          <div><dt>{copy.commercialName}</dt><dd>{legal.commercialName}</dd></div>
+          <div><dt>{copy.holder}</dt><dd>{pending(legal.holder)}</dd></div>
+          <div><dt>NIF</dt><dd>{pending(legal.taxId)}</dd></div>
+          <div>
+            <dt>{copy.address}</dt>
+            <dd>{legal.registeredAddress?.trim() || `${copy.addressPending} · ${general.address}`}</dd>
+          </div>
+          <div><dt>{copy.email}</dt><dd>{legal.email ? <a href={`mailto:${legal.email}`}>{legal.email}</a> : copy.pending}</dd></div>
+          <div><dt>{t.phone}</dt><dd>{phone ? <a href={phone.href}>{phone.label}</a> : copy.pending}</dd></div>
+          {legal.registry && <div><dt>{copy.registry}</dt><dd>{legal.registry}</dd></div>}
+          {legal.authorization && <div><dt>{copy.authorization}</dt><dd>{legal.authorization}</dd></div>}
+          {codeUrl && <div><dt>{copy.conduct}</dt><dd><a href={codeUrl}>{codeUrl}</a></dd></div>}
+        </dl>
+      </section>
+      <section aria-labelledby="pricing">
+        <h2 id="pricing">{copy.prices}</h2>
+        {general.menuIsDemo !== false && <p>{copy.demo}</p>}
+        <p>{taxes}</p>
+        <p><strong>{copy.delivery}</strong> · {pending(legal.deliveryCharges)}</p>
+      </section>
+    </article>
+  </main>
+</SiteLayout>
