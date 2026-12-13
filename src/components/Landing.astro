@@ -45,6 +45,18 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
         <Action href={menuUrl}>{t.viewMenu}</Action>
       </div>
     </section>
+    <section id="mas-pedidas" class="raco-menu raco-wrap" aria-labelledby="menu-title">
+      <div class="raco-section-head"><h2 id="menu-title">{copy.featuredTitle}</h2><Action href={menuUrl}>{t.fullMenu}</Action></div>
+      <div class="raco-burgers">
+        {featured.map(burger => (
+          <article>
+            <img src={withBase(burger.image)} alt="" loading="lazy" />
+            <h3>{burger.name}</h3>
+            <p>{burger.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
     <section id="especial" class="raco-promo" aria-labelledby="promo-title">
       <div class="raco-wrap raco-feature">
         <div class="raco-feature-copy">
@@ -62,19 +74,6 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
         <div><strong>{copy.offerName}</strong><p>{copy.offerText}</p></div>
       </div>}
     </section>
-    <section id="mas-pedidas" class="raco-menu raco-wrap" aria-labelledby="menu-title">
-      <div class="raco-section-head"><h2 id="menu-title">{copy.featuredTitle}</h2><Action href={menuUrl}>{t.fullMenu}</Action></div>
-      <div class="raco-burgers">
-        {featured.map(burger => (
-          <article>
-            <img src={withBase(burger.image)} alt="" loading="lazy" />
-            <h3>{burger.name}</h3>
-            <p>{burger.description}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-    <OrderInfo {locale} />
     <section class="raco-about raco-wrap" aria-labelledby="about-title">
       <h2 id="about-title">{copy.aboutTop}<br />El RACÓ.</h2>
       <div>
@@ -123,9 +122,7 @@ const featured = general.featuredIds.map(id => items.get(id)).filter((item): ite
         </div>
       </div>
     </section>
-    <section class="raco-close">
-      <div class="raco-wrap"><h2>{copy.closing}</h2><Action href={phone?.href ?? '#pedir'} icon="phone">{phone ? t.phoneOrder : t.orderTitle}</Action></div>
-    </section>
+    <OrderInfo {locale} title={copy.closing} />
   </main>
 </SiteLayout>
 <script>

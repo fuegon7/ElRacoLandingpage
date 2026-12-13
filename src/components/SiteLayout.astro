@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import legal from '../../content/legal/general.json';
 import { legalCopy } from '../lib/legal';
 import Action from './Action.astro';
+import Icon from './Icon.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import { languages, pageUrl, siteContent, type Locale, type Page } from '../lib/site';
 import { withBase } from '../lib/urls';
@@ -63,10 +64,28 @@ const promoTarget = showOffers ? '#promos' : '#especial';
             )}
             <LanguagePicker {locale} {page} label={t.language} />
           </div>
-          <nav aria-label={t.mainNav}>
-            {page === 'menu' ? <span aria-current="page">{t.menu}</span> : <a href={carta}>{t.menu}</a>}
-            <a href={page === 'home' ? promoTarget : home + promoTarget}>{showOffers ? t.promos : t.monthlyBurger}</a>
-            <a href={page === 'home' ? '#ubicacion' : home + '#ubicacion'}>{t.location}</a>
+          <nav class="raco-nav-destinations" aria-label={t.mainNav}>
+            {page === 'menu' ? (
+              <span data-current-page aria-current="page"><span class="raco-nav-icon"><Icon name="menu" /></span>{t.menu}</span>
+            ) : (
+              <a href={carta} data-section={page === 'home' ? 'mas-pedidas' : undefined}>
+                <span class="raco-nav-icon"><Icon name="menu" /></span>{t.menu}
+              </a>
+            )}
+            <a href={page === 'home' ? promoTarget : home + promoTarget}>
+              <span class="raco-nav-icon"><Icon name="special" /></span>
+              <span class="raco-nav-wide-label">{showOffers ? t.promos : t.monthlyBurger}</span>
+              <span class="raco-nav-short-label">{showOffers ? t.promos : t.navSpecial}</span>
+            </a>
+            <a href={page === 'home' ? '#ubicacion' : home + '#ubicacion'}>
+              <span class="raco-nav-icon"><Icon name="pin" /></span>
+              <span class="raco-nav-wide-label">{t.location}</span>
+              <span class="raco-nav-short-label">{t.navLocation}</span>
+            </a>
+            <a class="raco-nav-mobile-order" href={orderTarget}>
+              <span class="raco-nav-icon"><Icon name="phone" /></span>
+              {t.navOrder}
+            </a>
           </nav>
           <div class="raco-order"><Action href={orderTarget} icon="phone">{phone ? t.phoneOrder : t.orderTitle}</Action></div>
         </div>
@@ -88,3 +107,63 @@ const promoTarget = showOffers ? '#promos' : '#especial';
     </div>
   </body>
 </html>
+<script>
+  const header = document.querySelector<HTMLElement>('.raco-header');
+  const layout = header?.closest<HTMLElement>('.raco');
+  const currentPage = header?.querySelector('[data-current-page]');
+  const destinations = Array.from(header?.querySelectorAll<HTMLAnchorElement>(
+    '.raco-nav-destinations a, .raco-order a',
+  ) ?? []).flatMap(link => {
+    const target = link.dataset.section ?? (link.pathname === location.pathname ? link.hash.slice(1) : '');
+    const section = target ? document.getElementById(target)?.closest('section') : null;
+    return section ? [{ link, section }] : [];
+  });
+
+  let headerHeight = 0;
+  let frame = 0;
+  let activeSection: HTMLElement | undefined;
+  function updateDestination() {
+    frame = 0;
+    const readingLine = headerHeight + (innerHeight - headerHeight) * 0.25;
+    const atBottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+    const sections = destinations
+      // On the menu, the order card shares space with the page introduction.
+      .filter(({ link }) => !currentPage || location.hash === link.hash)
+      .map(({ section }) => ({ section, bounds: section.getBoundingClientRect() }));
+    const visible = sections.findLast(({ bounds: { top, bottom } }) =>
+      atBottom ? top < innerHeight && bottom > headerHeight : top <= readingLine && bottom > readingLine,
+    )?.section;
+
+    if (visible || currentPage) {
+      activeSection = visible;
+    } else {
+      // Keep the indicator through unlisted sections and restore it on a deep link.
+      activeSection ??= sections.findLast(({ bounds }) => bounds.top <= readingLine)?.section;
+    }
+
+    destinations.forEach(({ link, section }) => {
+      if (activeSection === section) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    if (activeSection) currentPage?.removeAttribute('aria-current');
+    else currentPage?.setAttribute('aria-current', 'page');
+  }
+
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateDestination);
+  }
+
+  if (header) {
+    const observer = new ResizeObserver(() => {
+      headerHeight = header.offsetHeight;
+      layout?.style.setProperty('--sticky-header-size', `${headerHeight}px`);
+      scheduleUpdate();
+    });
+    observer.observe(header);
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('hashchange', scheduleUpdate);
+  window.addEventListener('pageshow', scheduleUpdate);
+  scheduleUpdate();
+</script>

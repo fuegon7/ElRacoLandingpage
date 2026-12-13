@@ -19,7 +19,7 @@ export const ui = {
     "language": "Idioma",
     "orderTitle": "Cómo pedir",
     "compactOrderTitle": "Pide por teléfono",
-    "orderIntro": "Ten la carta a mano y llámanos con lo que te apetezca. Dinos si pasarás a recogerlo o si prefieres que te lo llevemos.",
+    "orderIntro": "Elige tus platos en la carta y ten el pedido a mano cuando llames.",
     "pickup": "Recogida en el local",
     "pickupInfo": "Te decimos a qué hora puedes pasar por el local.",
     "delivery": "A domicilio",
@@ -35,7 +35,10 @@ export const ui = {
     "backTop": "Volver arriba",
     "monthlyBurger": "La del mes",
     "closed": "Cerrado",
-    "googleReviews": "Reseñas en Google"
+    "googleReviews": "Reseñas en Google",
+    "navSpecial": "Del mes",
+    "navLocation": "Ubicación",
+    "navOrder": "Pedir"
   },
   "ca": {
     "skip": "Salta al contingut",
@@ -57,7 +60,7 @@ export const ui = {
     "language": "Idioma",
     "orderTitle": "Com fer una comanda",
     "compactOrderTitle": "Demana per telèfon",
-    "orderIntro": "Tingues la carta a mà i truca’ns amb el que et vingui de gust. Digues si passaràs a recollir-ho o si prefereixes que t’ho portem.",
+    "orderIntro": "Tria els plats de la carta i tingues la comanda a mà quan truquis.",
     "pickup": "Recollida al local",
     "pickupInfo": "Et diem a quina hora pots passar pel local.",
     "delivery": "A domicili",
@@ -73,7 +76,10 @@ export const ui = {
     "backTop": "Torna a dalt",
     "monthlyBurger": "La del mes",
     "closed": "Tancat",
-    "googleReviews": "Ressenyes a Google"
+    "googleReviews": "Ressenyes a Google",
+    "navSpecial": "Del mes",
+    "navLocation": "Ubicació",
+    "navOrder": "Comandes"
   },
   "en": {
     "skip": "Skip to content",
@@ -95,7 +101,7 @@ export const ui = {
     "language": "Language",
     "orderTitle": "How to order",
     "compactOrderTitle": "Order by phone",
-    "orderIntro": "Have the menu handy and give us a call when you’ve chosen. Tell us whether you’d like to collect your order or have it delivered.",
+    "orderIntro": "Choose your dishes from the menu and have your order ready when you call.",
     "pickup": "Pickup",
     "pickupInfo": "We’ll tell you when to swing by.",
     "delivery": "Delivery",
@@ -111,6 +117,9 @@ export const ui = {
     "backTop": "Back to top",
     "monthlyBurger": "Monthly burger",
     "closed": "Closed",
-    "googleReviews": "Google reviews"
+    "googleReviews": "Google reviews",
+    "navSpecial": "Special",
+    "navLocation": "Location",
+    "navOrder": "Order"
   }
 };

@@ -7,7 +7,7 @@
   --kraft: #b7865e;
   --red-ink: color-mix(in srgb, var(--red) 82%, var(--black));
   --header-height: 85px;
-  --content-scroll-offset: 94px;
+  --content-scroll-offset: calc(var(--sticky-header-size, var(--header-height)) + 9px);
   background: var(--black);
   color: var(--paper);
   font:
@@ -26,7 +26,7 @@
   background: var(--selection-background);
   color: var(--selection-color);
 }
-.raco :is(.raco-header, .raco-menu-page, .raco-promo, .raco-location, .raco-how, .raco-footer, .raco-close) {
+.raco :is(.raco-header, .raco-menu-page, .raco-promo, .raco-location, .raco-footer) {
   --selection-background: var(--black);
   --selection-color: var(--paper);
 }
@@ -124,7 +124,7 @@
   gap: 36px;
   font-size: 13px;
 }
-.raco-nav nav :is(a, [aria-current]) {
+.raco-nav nav > :is(a, span) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -323,11 +323,6 @@
   color: var(--kraft);
   font-size: 13px;
 }
-.raco-how {
-  background: var(--kraft);
-  color: var(--black);
-  padding-block: 57px;
-}
 .raco-about {
   padding-block: 95px;
   display: grid;
@@ -399,20 +394,6 @@
   width: 37px;
   height: 37px;
 }
-.raco-close {
-  background: var(--red);
-  color: var(--paper);
-  padding-block: 43px;
-}
-.raco-close .raco-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-}
-.raco-close h2 {
-  font-size: clamp(37px, 5.6vw, 78px);
-}
 .raco-footer {
   background: var(--paper);
   color: var(--black);
@@ -448,47 +429,122 @@
     width: calc(100% - 68px);
   }
 }
+.raco-nav .raco-nav-destinations :is(.raco-nav-icon, .raco-nav-short-label, .raco-nav-mobile-order) {
+  display: none;
+}
+
+.raco-nav .raco-nav-destinations > a:hover {
+  text-decoration: none;
+}
+
 @media (max-width: 760px) {
   .raco {
-    --header-height: 111px;
-    --content-scroll-offset: 10px;
+    --header-height: 127px;
   }
-  .raco-header {
-    position: relative;
-  }
+
   .raco-nav {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 8px;
+    display: block;
   }
+
   .raco-nav .raco-header-brand {
-    grid-column: 1 / -1;
     justify-content: space-between;
     padding-block: 6px;
     border-bottom: 1px solid #0f0f0f26;
   }
-  .raco-brand img {
+
+  .raco-nav .raco-brand img {
     width: 48px;
   }
-  .raco-nav nav {
-    gap: clamp(6px, 2vw, 18px);
+
+  .raco-nav .raco-nav-destinations {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
     font-size: 12px;
   }
-  .raco-nav nav :is(a, [aria-current]) {
-    text-wrap: balance;
+
+  .raco-nav .raco-nav-destinations > :is(a, span) {
+    display: flex;
+    min-height: 68px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 1px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
   }
-  .raco-order {
-    padding-block: 4px;
+
+  .raco-nav .raco-nav-destinations > .raco-nav-mobile-order {
+    display: flex;
   }
-  .raco-order .raco-action {
-    min-height: 44px;
-    padding: 6px 9px;
-    gap: 6px;
-    font-size: 11px;
-    white-space: normal;
+
+  .raco-nav .raco-nav-destinations > a:focus-visible {
+    outline-offset: -2px;
   }
-  .raco-order .raco-action svg {
-    width: 16px;
-    height: 16px;
+
+  .raco-nav .raco-nav-destinations .raco-nav-icon {
+    display: grid;
+    place-items: center;
+    width: min(56px, 100%);
+    height: 30px;
+    border-radius: 999px;
+  }
+
+  .raco-nav .raco-nav-destinations [aria-current] {
+    color: var(--red-ink);
+    text-decoration: none;
+  }
+
+  .raco-nav .raco-nav-destinations [aria-current] .raco-nav-icon {
+    background: var(--red-ink);
+    color: var(--paper);
+  }
+
+  .raco-nav .raco-nav-destinations .raco-nav-mobile-order:not([aria-current]) .raco-nav-icon {
+    background: color-mix(in srgb, var(--red-ink) 12%, var(--paper));
+    color: var(--red-ink);
+  }
+
+  .raco-nav .raco-nav-destinations .raco-nav-short-label {
+    display: inline;
+  }
+
+  .raco-nav .raco-nav-wide-label,
+  .raco-nav .raco-order {
+    display: none;
+  }
+}
+@media (min-width: 761px) {
+  .raco-nav .raco-nav-destinations > :is(a, span),
+  .raco-nav .raco-order > a {
+    position: relative;
+  }
+
+  .raco-nav .raco-nav-destinations > :is(a, span)::after,
+  .raco-nav .raco-order > a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 6px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .raco-nav .raco-order > a::after {
+    inset-inline: 19px;
+  }
+
+  .raco-nav :is(.raco-nav-destinations, .raco-order) > [aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .raco-nav :is(.raco-nav-destinations, .raco-order) > :is(a, span)::after {
+      transition: transform 200ms ease-out;
+    }
   }
 }
 @media (max-width: 680px) {
@@ -556,10 +612,6 @@
   .raco-burgers img {
     aspect-ratio: 1.35;
   }
-  .raco-how {
-    padding-block: 43px;
-  }
-  .raco-close .raco-wrap,
   .raco-footer-grid {
     flex-direction: column;
     align-items: start;

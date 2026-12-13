@@ -1,14 +1,14 @@
 ---
 import { siteContent, type Locale } from '../lib/site';
 import Icon from './Icon.astro';
-interface Props { locale: Locale; compact?: boolean }
-const { locale, compact = false } = Astro.props;
+interface Props { locale: Locale; compact?: boolean; title?: string }
+const { locale, compact = false, title } = Astro.props;
 const { t, general, phone } = siteContent(locale);
 ---
 <section id="pedir" tabindex="-1" class={compact ? 'raco-order-card' : 'raco-how'} aria-labelledby="order-title">
   <div class:list={['raco-order-content', { 'raco-wrap': !compact }]}>
     <div class="raco-order-lead">
-      <h2 id="order-title">{compact && phone ? t.compactOrderTitle : t.orderTitle}</h2>
+      <h2 id="order-title">{title ?? (compact && phone ? t.compactOrderTitle : t.orderTitle)}</h2>
       <p>{t.orderIntro}</p>
     </div>
     <dl class="raco-order-options">

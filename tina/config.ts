@@ -67,7 +67,7 @@ export default defineConfig({
           text('locationTitle', 'Ubicación · Título'),
           text('mapTitle', 'Mapa · Título'),
           text('mapText', 'Mapa · Descripción'),
-          text('closing', 'Cierre · Título'),
+          text('closing', 'Pedidos · Título'),
         ],
       },
       {
